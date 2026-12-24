@@ -29,6 +29,7 @@ VACATION_WINDOWS = [            # (название, (месяц, день) на
 MAX_PRICE_CZK = 12000           # за 1 человека
 MIN_DAYS, MAX_DAYS = 5, 15
 AIRPORTS = ("Praha", "Brno", "Ostrava", "Pardubice", "Karlovy Vary", "České Budějovice")
+ENABLE_INVIA = False            # invia.cz отдаёт 0 карточек без JS; включать только после проверки
 
 MIN_SALARY_CZK = 40000          # только VZV/склад и экскаватор
 SALARY_BY_UPPER_BOUND = True    # вилка 35–43k проходит, если верхняя граница >= порога
@@ -413,16 +414,23 @@ def make_offer(source, title, price, meal, airport, d1, m1, y1, d2, m2, y2, url)
             "days": (ret - dep).days + 1, "url": url}
 
 
-def accept_offer(o):
+def reject_reason(o):
     dep, ret = o["dates"]
+    if o["price_per_person"] > MAX_PRICE_CZK:
+        return "price"
+    if dep < date.today():
+        return "past_date"
+    if not MIN_DAYS <= o["days"] <= MAX_DAYS:
+        return "days"
     season = window_name(dep, ret)
-    if (o["price_per_person"] > MAX_PRICE_CZK or dep < date.today()
-            or not MIN_DAYS <= o["days"] <= MAX_DAYS or not season
-            or not o["airport"].startswith(AIRPORTS)
-            or not MEAL_OK_RE.search(norm(o["meal"]))):
-        return False
+    if not season:
+        return "window"
+    if not o["airport"].startswith(AIRPORTS):
+        return "airport"
+    if not MEAL_OK_RE.search(norm(o["meal"])):
+        return "meal"
     o["season"] = season
-    return True
+    return None
 
 
 def rotate(items, n):
@@ -439,6 +447,7 @@ class TourProvider:
 
     def __init__(self):
         self.stats = {"pages": 0, "failed": 0, "cards": 0, "passed": 0}
+        self.rejects = {}
         self.blocked = False  # после повторного 403/429 сайт не трогаем до конца прогона
         self.deadline = 0
 
@@ -483,9 +492,12 @@ class TourProvider:
                 if not o:
                     continue
                 self.stats["cards"] += 1
-                if accept_offer(o):
+                reason = reject_reason(o)
+                if reason is None:
                     self.stats["passed"] += 1
                     offers.append(o)
+                else:
+                    self.rejects[reason] = self.rejects.get(reason, 0) + 1
         except Exception as e:
             log("  %s: ОШИБКА %s: %s" % (self.name, type(e).__name__, e))
         s = self.stats
@@ -494,6 +506,10 @@ class TourProvider:
             note = "  <-- БЛОКИРОВКА 403/429"
         elif not s["cards"]:
             note = "  <-- 0 карточек: проверить парсер / JS-рендер / доступ"
+        elif self.rejects:
+            top = ", ".join("%s=%d" % (k, v) for k, v in
+                            sorted(self.rejects.items(), key=lambda x: -x[1])[:4])
+            note = "  [отсев: %s]" % top
         log("%s: страниц %d, ошибок %d, карточек %d, прошло фильтр %d%s"
             % (self.name, s["pages"], s["failed"], s["cards"], s["passed"], note))
         return offers
@@ -552,7 +568,6 @@ class InviaProvider(TourProvider):
                               "&nl_transportation_id%%5B%%5D=3_CZ&s_holiday_target=tours"
                               "&nl_occupancy_adults=2&duration=Flexible&page=%d"
                               % (start.strftime("%d.%m.%Y"), end.strftime("%d.%m.%Y"), page))
-        # поиск по датам + категории на случай, если поиск не отдаст карточки
         return rotate(search, 4) + rotate(INVIA_CATEGORIES, 3)
 
     def collect(self):
@@ -653,7 +668,7 @@ class CestujlevneProvider(TourProvider):
             yield from self.hotel_terms(title, url)
 
 
-TOUR_PROVIDERS = [InviaProvider, CestujlevneProvider]
+TOUR_PROVIDERS = ([InviaProvider] if ENABLE_INVIA else []) + [CestujlevneProvider]
 
 # ----------------------- дедупликация и отправка --------------------
 _NAME_NOISE = {"hotel", "resort", "spa", "the", "aqua", "park", "aquapark"}
