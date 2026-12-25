@@ -1,17 +1,17 @@
-[2026-12-25 05:01:00] === РАБОТА ===
-[2026-12-25 05:01:16] jobs.cz: карточек 157
-[2026-12-25 05:01:27] bazos.cz: карточек 5
-[2026-12-25 05:01:29]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav/skladnik-skladnice
-[2026-12-25 05:01:29]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav/tester
-[2026-12-25 05:01:30]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav
-[2026-12-25 05:01:31]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav/obsluha-vysokozdviznych-voziku
-[2026-12-25 05:01:32]   HTTP 503 — https://www.jenprace.cz/nabidky/tester
-[2026-12-25 05:01:32] jenprace.cz: карточек 0  <-- ПРОВЕРИТЬ ПАРСЕР
-[2026-12-25 05:01:45] prace.cz: карточек 280
-[2026-12-25 05:01:48] profesia.cz: карточек 9
-[2026-12-25 05:01:48] Работа: найдено уникальных 187, отправлено 0
-[2026-12-25 05:01:48] === ТУРЫ === (старт на 47 с)
-[2026-12-25 05:02:35]   cestujlevne.com: отелей в пределах бюджета 238
-[2026-12-25 05:04:46] cestujlevne.com: страниц 99, ошибок 0, карточек 566, прошло фильтр 0  [отсев: price=285, window=279, meal=2]
-[2026-12-25 05:04:46] Туры: подходящих 0, после дедупликации 0, отправлено 0; с начала 225 с
-[2026-12-25 05:04:46] Готово за 225 с
+[2026-12-25 05:15:39] === РАБОТА ===
+[2026-12-25 05:15:58] jobs.cz: карточек 13
+[2026-12-25 05:16:10] prace.cz: карточек 280
+[2026-12-25 05:16:21] bazos.cz: карточек 5
+[2026-12-25 05:16:22]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav/skladnik-skladnice
+[2026-12-25 05:16:23]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav
+[2026-12-25 05:16:24]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav/obsluha-vysokozdviznych-voziku
+[2026-12-25 05:16:25]   HTTP 503 — https://www.jenprace.cz/nabidky/tester
+[2026-12-25 05:16:26]   HTTP 503 — https://www.jenprace.cz/nabidky/mlada-boleslav/tester
+[2026-12-25 05:16:26] jenprace.cz: карточек 0  <-- ПРОВЕРИТЬ ПАРСЕР
+[2026-12-25 05:16:30] profesia.cz: карточек 9
+[2026-12-25 05:16:30] Работа: найдено уникальных 63, отправлено 0
+[2026-12-25 05:16:30] === ТУРЫ === (старт на 51 с)
+[2026-12-25 05:17:10]   cestujlevne.com: отелей в пределах бюджета 164
+[2026-12-25 05:19:15] cestujlevne.com: страниц 92, ошибок 0, карточек 479, прошло фильтр 0  [отсев: price=290, window=189]
+[2026-12-25 05:19:15] Туры: подходящих 0, после дедупликации 0, отправлено 0; с начала 215 с
+[2026-12-25 05:19:15] Готово за 215 с
