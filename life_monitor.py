@@ -30,7 +30,7 @@ MAX_PRICE_CZK = 12000           # за 1 человека
 MIN_DAYS, MAX_DAYS = 5, 15
 AIRPORTS = ("Praha", "Brno", "Ostrava", "Pardubice", "Karlovy Vary", "České Budějovice")
 ENABLE_INVIA = False            # invia.cz отдаёт 0 карточек без JS; включать только после проверки
-ENABLE_PROBES = True            # диагностика новых площадок в логе без спама в TG
+ENABLE_PROBES = False           # dovolena.cz -> 404, zajezdy.cz -> 403 (anti-bot)
 
 MIN_SALARY_CZK = 40000          # только VZV/склад и экскаватор
 SALARY_BY_UPPER_BOUND = True    # вилка 35–43k проходит, если верхняя граница >= порога
@@ -445,6 +445,7 @@ def rotate(items, n):
 class TourProvider:
     name = "?"
     share = 1.0  # доля оставшегося времени туров
+    report_empty = True
 
     def __init__(self):
         self.stats = {"pages": 0, "failed": 0, "cards": 0, "passed": 0}
@@ -505,7 +506,7 @@ class TourProvider:
         note = ""
         if self.blocked:
             note = "  <-- БЛОКИРОВКА 403/429"
-        elif not s["cards"]:
+        elif not s["cards"] and self.report_empty:
             note = "  <-- 0 карточек: проверить парсер / JS-рендер / доступ"
         elif self.rejects:
             top = ", ".join("%s=%d" % (k, v) for k, v in
@@ -680,6 +681,7 @@ PROBE_URLS = [
 class ProbeProvider(TourProvider):
     name = "probes"
     share = 0.08
+    report_empty = False
 
     def collect(self):
         for site, url in rotate(PROBE_URLS, 2):
