@@ -30,6 +30,7 @@ MAX_PRICE_CZK = 12000           # за 1 человека
 MIN_DAYS, MAX_DAYS = 5, 15
 AIRPORTS = ("Praha", "Brno", "Ostrava", "Pardubice", "Karlovy Vary", "České Budějovice")
 ENABLE_INVIA = False            # invia.cz отдаёт 0 карточек без JS; включать только после проверки
+ENABLE_PROBES = True            # диагностика новых площадок в логе без спама в TG
 
 MIN_SALARY_CZK = 40000          # только VZV/склад и экскаватор
 SALARY_BY_UPPER_BOUND = True    # вилка 35–43k проходит, если верхняя граница >= порога
@@ -668,7 +669,49 @@ class CestujlevneProvider(TourProvider):
             yield from self.hotel_terms(title, url)
 
 
-TOUR_PROVIDERS = ([InviaProvider] if ENABLE_INVIA else []) + [CestujlevneProvider]
+# ---------------------------- зонды новых площадок -----------------
+PROBE_URLS = [
+    ("dovolena.cz", "https://www.dovolena.cz/all-inclusive/"),
+    ("zajezdy.cz", "https://www.zajezdy.cz/all-inclusive/"),
+    ("lastminute.cz", "https://www.lastminute.cz/all-inclusive/"),
+]
+
+
+class ProbeProvider(TourProvider):
+    name = "probes"
+    share = 0.08
+
+    def collect(self):
+        for site, url in rotate(PROBE_URLS, 2):
+            if time.time() > self.deadline - 4:
+                return
+            time.sleep(random.uniform(0.8, 1.5))
+            try:
+                r = session.get(url, timeout=min(TOUR_TIMEOUT, self.deadline - time.time()))
+            except requests.RequestException as e:
+                log("  probe %s: %s" % (site, type(e).__name__))
+                continue
+            body = r.text or ""
+            low = body.lower()
+            flags = []
+            if "kč" in body:
+                flags.append("kc")
+            if re.search(r"\b\d{1,2}\.\s*\d{1,2}\.\s*202[67]\b", body):
+                flags.append("dates")
+            if "__next_data__" in low or "window.__nuxt__" in low or "data-reactroot" in low:
+                flags.append("spa")
+            if "cloudflare" in low or "cf-browser-verification" in low or "captcha" in low:
+                flags.append("anti-bot")
+            log("  probe %s: HTTP %s, len=%d, flags=%s"
+                % (site, r.status_code, len(body), ",".join(flags) or "none"))
+        return iter(())
+
+
+TOUR_PROVIDERS = (
+    ([InviaProvider] if ENABLE_INVIA else [])
+    + [CestujlevneProvider]
+    + ([ProbeProvider] if ENABLE_PROBES else [])
+)
 
 # ----------------------- дедупликация и отправка --------------------
 _NAME_NOISE = {"hotel", "resort", "spa", "the", "aqua", "park", "aquapark"}
