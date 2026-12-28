@@ -1,17 +1,19 @@
-[2026-12-28 20:01:03] === РАБОТА ===
-[2026-12-28 20:01:12] jenprace.cz: карточек 498
-[2026-12-28 20:01:31] jobs.cz: карточек 152
-[2026-12-28 20:01:32]   HTTP 502 — https://prace.bazos.cz/?hledat=dron&hlokalita=29301&humkreis=20
-[2026-12-28 20:01:34]   HTTP 502 — https://prace.bazos.cz/?hledat=bagr&hlokalita=29301&humkreis=20
-[2026-12-28 20:01:34]   HTTP 502 — https://prace.bazos.cz/?hledat=bagrista&hlokalita=29301&humkreis=20
-[2026-12-28 20:01:35]   HTTP 502 — https://prace.bazos.cz/?hledat=skladn%C3%ADk&hlokalita=29301&humkreis=20
-[2026-12-28 20:01:46]   HTTP 502 — https://prace.bazos.cz/?hledat=QA&hlokalita=29301&humkreis=20
-[2026-12-28 20:02:02] bazos.cz: карточек 1
-[2026-12-28 20:02:15] prace.cz: карточек 280
-[2026-12-28 20:02:20] profesia.cz: карточек 13
-[2026-12-28 20:02:20] Работа: найдено уникальных 513, отправлено 0
-[2026-12-28 20:02:20] === ТУРЫ === (старт на 77 с)
-[2026-12-28 20:03:03]   cestujlevne.com: отелей в пределах бюджета 185
-[2026-12-28 20:05:10] cestujlevne.com: страниц 91, ошибок 0, карточек 551, прошло фильтр 0  [отсев: price=314, window=236, days=1]
-[2026-12-28 20:05:10] Туры: подходящих 0, после дедупликации 0, отправлено 0; с начала 247 с
-[2026-12-28 20:05:10] Готово за 247 с
+[2026-12-28 20:15:42] === РАБОТА ===
+[2026-12-28 20:15:59] jobs.cz: карточек 152
+[2026-12-28 20:16:08] jenprace.cz: карточек 498
+[2026-12-28 20:16:21] prace.cz: карточек 280
+[2026-12-28 20:16:24] profesia.cz: карточек 13
+[2026-12-28 20:16:26]   HTTP 502 — https://prace.bazos.cz/?hledat=retrak&hlokalita=29301&humkreis=20
+[2026-12-28 20:16:35]   HTTP 502 — https://prace.bazos.cz/?hledat=VZV&hlokalita=29301&humkreis=20
+[2026-12-28 20:16:46]   HTTP 502 — https://prace.bazos.cz/?hledat=bagrista&hlokalita=29301&humkreis=20
+[2026-12-28 20:16:47]   HTTP 502 — https://prace.bazos.cz/?hledat=pilot+dronu&hlokalita=29301&humkreis=20
+[2026-12-28 20:16:48]   HTTP 502 — https://prace.bazos.cz/?hledat=QA&hlokalita=29301&humkreis=20
+[2026-12-28 20:16:50]   HTTP 502 — https://prace.bazos.cz/?hledat=UAV&hlokalita=29301&humkreis=20
+[2026-12-28 20:16:51]   HTTP 502 — https://prace.bazos.cz/?hledat=skladn%C3%ADk&hlokalita=29301&humkreis=20
+[2026-12-28 20:16:51] bazos.cz: карточек 0  <-- ПРОВЕРИТЬ ПАРСЕР
+[2026-12-28 20:16:51] Работа: найдено уникальных 512, отправлено 0
+[2026-12-28 20:16:51] === ТУРЫ === (старт на 69 с)
+[2026-12-28 20:17:41]   cestujlevne.com: отелей в пределах бюджета 184
+[2026-12-28 20:19:45] cestujlevne.com: страниц 90, ошибок 0, карточек 540, прошло фильтр 0  [отсев: price=310, window=229, days=1]
+[2026-12-28 20:19:45] Туры: подходящих 0, после дедупликации 0, отправлено 0; с начала 242 с
+[2026-12-28 20:19:45] Готово за 242 с
